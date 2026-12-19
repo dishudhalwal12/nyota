@@ -4,7 +4,9 @@
   "description": "Production-ready invitation website templates marketing and billing server",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:invite": "npm --prefix invite run build",
+    "dev:invite": "npm --prefix invite run dev"
   },
   "dependencies": {
     "body-parser": "^1.20.2",

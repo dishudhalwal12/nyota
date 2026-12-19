@@ -88,8 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
       screenClass: "screen-mandap",
       ornament: "❁",
       names: "Abhishek &<br>Kanika",
-      date: "November 20, 2026",
-      location: "Mumbai",
+      date: "November 20, 2027",
+      location: "Udaipur",
       badge: "Popular",
       tag: "Hindu Weddings"
     },
@@ -172,6 +172,68 @@ document.addEventListener('DOMContentLoaded', () => {
     filtered.forEach(t => {
       const card = document.createElement('div');
       card.className = `template-card ${t.class}`;
+
+      /* Mandap: a miniature of the live invite's aurora-palace hero
+         (ABHISHEK WEDS KANIKA over palace + couple-from-behind),
+         matching the reference video frame-for-frame. */
+      const mandapHero = t.id === 'mandap' ? `
+            <svg class="mandap-scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <polygon points="0,640 70,555 140,625 210,540 285,620 340,565 400,640 400,760 0,760" fill="#6D4A96" opacity="0.55"/>
+              <polygon points="0,690 90,605 200,675 310,610 400,685 400,760 0,760" fill="#3B2264" opacity="0.9"/>
+              <path d="M60 684 Q200 545 340 684 L340 760 L60 760Z" fill="#241243"/>
+              <g transform="translate(200,638) scale(0.88)">
+                <ellipse cx="0" cy="8" rx="132" ry="11" fill="#22113F"/>
+                <rect x="-126" y="-96" width="24" height="96" fill="#22113F"/>
+                <rect x="102" y="-96" width="24" height="96" fill="#22113F"/>
+                <path d="M-126 -96 L-114 -122 L-102 -96Z" fill="#22113F"/>
+                <path d="M102 -96 L114 -122 L126 -96Z" fill="#22113F"/>
+                <rect x="-98" y="-72" width="196" height="72" fill="#22113F"/>
+                <path d="M-58 -72 Q0 -215 58 -72Z" fill="#22113F"/>
+                <path d="M-98 -72 Q-74 -108 -50 -72Z" fill="#22113F"/>
+                <path d="M50 -72 Q74 -108 98 -72Z" fill="#22113F"/>
+                <rect x="-3" y="-158" width="6" height="20" fill="#22113F"/>
+                <circle cx="0" cy="-162" r="5" fill="#E9C46A"/>
+                <path d="M3 -158 L24 -153 L3 -147Z" fill="#FF54A8"/>
+                <g fill="#FFCF87">
+                  <rect x="-84" y="-48" width="7" height="12" rx="3"/><rect x="-58" y="-48" width="7" height="12" rx="3"/><rect x="-32" y="-48" width="7" height="12" rx="3"/>
+                  <rect x="26" y="-48" width="7" height="12" rx="3"/><rect x="52" y="-48" width="7" height="12" rx="3"/><rect x="78" y="-48" width="7" height="12" rx="3"/>
+                  <rect x="-71" y="-22" width="7" height="12" rx="3"/><rect x="-20" y="-22" width="7" height="12" rx="3"/><rect x="38" y="-22" width="7" height="12" rx="3"/>
+                </g>
+                <path d="M-13 0 V-30 Q0 -42 13 -30 V0Z" fill="#FFD98F"/>
+              </g>
+              <path d="M0 712 Q200 688 400 714 L400 760 L0 760Z" fill="#1B0B33"/>
+              <g transform="translate(168,548) scale(0.82)">
+                <path d="M-6 -4 Q-40 50 -36 128 L-18 126 Q-26 58 -4 8Z" fill="#F3D3E0" opacity="0.85"/>
+                <circle cx="0" cy="0" r="14" fill="#2B1B16"/>
+                <path d="M-14 12 Q-12 44 -26 96 L-54 190 Q0 206 54 190 L26 96 Q12 44 14 12 Q0 20 -14 12Z" fill="#D9A7BD"/>
+                <g stroke="#B57E99" stroke-width="2" fill="none" opacity="0.7">
+                  <path d="M-6 60 Q-16 120 -26 186"/><path d="M2 62 Q-2 124 0 192"/><path d="M10 60 Q18 120 26 186"/>
+                </g>
+                <path d="M-16 52 Q0 60 16 52 L18 66 Q0 74 -18 66Z" fill="#C9A24B"/>
+                <path d="M12 24 Q30 44 38 62" stroke="#D9A7BD" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <circle cx="40" cy="65" r="6" fill="#E8B98F"/>
+                <circle cx="74" cy="0" r="14" fill="#2B1B16"/>
+                <path d="M54 12 L94 12 L102 112 L46 112Z" fill="#A99BC4"/>
+                <path d="M60 10 L96 58 L88 70 L52 22Z" fill="#CFC2DF" opacity="0.8"/>
+                <path d="M56 22 Q44 44 40 62" stroke="#A99BC4" stroke-width="12" fill="none" stroke-linecap="round"/>
+                <rect x="56" y="110" width="15" height="70" fill="#EDE6DA"/>
+                <rect x="79" y="110" width="15" height="70" fill="#EDE6DA"/>
+                <ellipse cx="62" cy="186" rx="13" ry="6" fill="#2A1B16"/>
+                <ellipse cx="88" cy="186" rx="13" ry="6" fill="#2A1B16"/>
+              </g>
+            </svg>
+            <div class="mandap-hero-names">
+              <span class="mandap-name">ABHISHEK</span>
+              <span class="mandap-weds">WEDS</span>
+              <span class="mandap-name">KANIKA</span>
+            </div>
+            <div class="mandap-date">${t.date} · ${t.location}</div>` : `
+            <div class="screen-ornament">${t.ornament}</div>
+            <div class="template-desc-names">${t.names}</div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing:0.05em; opacity: 0.8; margin-top: auto;">
+              ${t.date}<br>${t.location}
+            </div>`;
+
       card.innerHTML = `
         <div class="template-device-frame">
           <div class="template-device-screen ${t.screenClass}">
@@ -182,13 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <span class="eye-preview-btn" title="Live Preview">👁</span>
             </div>
-            
-            <div class="screen-ornament">${t.ornament}</div>
-            <div class="template-desc-names">${t.names}</div>
-            
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing:0.05em; opacity: 0.8; margin-top: auto;">
-              ${t.date}<br>${t.location}
-            </div>
+            ${mandapHero}
           </div>
         </div>
         
@@ -224,9 +280,21 @@ document.addEventListener('DOMContentLoaded', () => {
           const ctaBtn = card.querySelector('.template-select-cta');
           if (ctaBtn) {
             const templateId = ctaBtn.getAttribute('data-template-id');
-            openCheckoutModal(templateId);
+            if (templateId === 'mandap') {
+              // Mandap has a full live invite — open it in a new tab.
+              window.open('invite/dist/index.html', '_blank');
+            } else {
+              openCheckoutModal(templateId);
+            }
           }
         }
+      });
+    });
+
+    // Mandap device screen itself is clickable through to the live invite.
+    document.querySelectorAll('.screen-mandap').forEach(screen => {
+      screen.addEventListener('click', () => {
+        window.open('invite/dist/index.html', '_blank');
       });
     });
 
