@@ -4,3 +4,5 @@ nyota.db
 *.db
 .DS_Store
 .gemini/
+.vercel
+.env*
