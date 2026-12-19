@@ -27,13 +27,19 @@ document.addEventListener('DOMContentLoaded', () => {
         mainHeader.classList.remove('scrolled');
       }
     }
-  });
+  }, { passive: true });
 
   // Toggle mobile menu
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', () => {
       mobileNav.classList.toggle('open');
       menuToggle.classList.toggle('active');
+      const isNavOpen = mobileNav.classList.contains('open');
+      menuToggle.setAttribute('aria-expanded', String(isNavOpen));
+      // Lock page scroll behind the overlay on small screens only
+      if (window.innerWidth < 768) {
+        document.body.style.overflow = isNavOpen ? 'hidden' : '';
+      }
       
       // Animate hamburger lines to X
       const lines = menuToggle.querySelectorAll('.hamburger-line');
@@ -53,6 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', () => {
         mobileNav.classList.remove('open');
         menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        if (window.innerWidth < 768) {
+          document.body.style.overflow = '';
+        }
         const lines = menuToggle.querySelectorAll('.hamburger-line');
         lines[0].style.transform = 'none';
         lines[1].style.opacity = '1';
@@ -243,6 +253,10 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const category = e.target.getAttribute('data-category');
       renderTemplates(category);
+      // On phones, keep the tapped chip visible in the horizontal row
+      if (window.innerWidth < 768) {
+        e.target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
   });
 
@@ -390,30 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 4. FAQ Accordion Panels ---
-  const faqQuestions = document.querySelectorAll('.faq-question');
-  
-  faqQuestions.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const parent = btn.parentElement;
-      const isActive = parent.classList.contains('active');
-      
-      // Close all open panels
-      document.querySelectorAll('.faq-item').forEach(item => {
-        item.classList.remove('active');
-        item.querySelector('.faq-answer').style.maxHeight = null;
-      });
-      
-      if (!isActive) {
-        parent.classList.add('active');
-        const answer = parent.querySelector('.faq-answer');
-        // dynamically set max height for animation
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      }
-    });
-  });
-
-  // --- 5. Newsletter Submission Handler ---
+  // --- 4. Newsletter Submission Handler ---
   const newsletterForm = document.getElementById('newsletterForm');
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', (e) => {
@@ -423,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 6. Smooth Scroll Helper ---
+  // --- 5. Smooth Scroll Helper ---
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
@@ -439,29 +430,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 7. Scroll Morph Hero Animation Engine ---
+  // --- 6. Scroll Morph Hero Animation Engine ---
   const HERO_IMAGES = [
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=300&q=80",
-    "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=300&q=80",
-    "https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&q=80",
-    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=300&q=80",
-    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=300&q=80",
-    "https://images.unsplash.com/photo-1506765515384-028b60a970df?w=300&q=80",
-    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&q=80",
-    "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=300&q=80",
-    "https://images.unsplash.com/photo-1500485035595-cbe6f645feb1?w=300&q=80",
-    "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&q=80",
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&q=80",
-    "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=300&q=80",
-    "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=300&q=80",
-    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=300&q=80",
-    "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=300&q=80",
-    "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=300&q=80",
-    "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=300&q=80",
-    "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=300&q=80",
-    "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=300&q=80",
-    "https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?w=300&q=80"
+    "https://i.pinimg.com/736x/2e/2f/d5/2e2fd527200accdb92e2cc8fb8c50907.jpg",
+    "https://i.pinimg.com/1200x/ef/d7/83/efd7833f19497c09b9ddad8fe0f06d11.jpg",
+    "https://i.pinimg.com/736x/85/2f/cc/852fccc87b972d978084124d6f063068.jpg",
+    "https://i.pinimg.com/736x/81/22/e1/8122e1effaeafed945618a9bc2d721b9.jpg",
+    "https://i.pinimg.com/1200x/85/cc/7f/85cc7fc634e1819e51eec9e8bf92eda8.jpg",
+    "https://i.pinimg.com/1200x/33/c7/69/33c769de495447c095f202e14cceac25.jpg",
+    "https://i.pinimg.com/1200x/a8/8b/6e/a88b6ee9800604292b1eb835678723cd.jpg",
+    "https://i.pinimg.com/736x/f6/26/0b/f6260bbec0df00c8b69190097a4ed74c.jpg",
+    "https://i.pinimg.com/736x/a9/14/3d/a9143db9603c2c499fadc22cd851ce49.jpg",
+    "https://i.pinimg.com/736x/b6/35/a7/b635a70bc16aa4bbea34016a5d619378.jpg",
+    "https://i.pinimg.com/736x/c0/84/d9/c084d9371dfc9db474a1c0927aa79a9a.jpg",
+    "https://i.pinimg.com/736x/ad/a8/87/ada887e933c76843dd068c689b0c9502.jpg",
+    "https://i.pinimg.com/1200x/5d/53/0e/5d530e9a3eb161a24242ae910c1d80f7.jpg",
+    "https://i.pinimg.com/1200x/6d/fd/1e/6dfd1ea821e84f31be5f5fced5da7274.jpg",
+    "https://i.pinimg.com/736x/f9/20/07/f92007b2994b5a2141dc40b9be5fabd2.jpg"
   ];
+  const HERO_COUNT = HERO_IMAGES.length;
 
   class RobustSpringSolver {
     constructor(initialValue, frequency = 1.5, dampingRatio = 0.85) {
@@ -500,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroAwardBadge = document.getElementById('heroAwardBadge');
 
   if (heroScrollTrack && heroContainer && morphCardsContainer) {
-    // 1. Generate 20 Cards
+    // 1. Generate Cards
     morphCardsContainer.innerHTML = '';
     const cards = [];
 
@@ -510,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <div class="morph-card-inner">
           <div class="card-front">
-            <img src="${src}" alt="hero-${idx}" loading="lazy">
+            <img src="${src}" alt="Indian wedding couple" loading="eager" decoding="async" referrerpolicy="no-referrer">
             <div class="card-front-overlay"></div>
           </div>
           <div class="card-back">
@@ -533,9 +520,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', handleResize);
 
+    // Mobile performance: track whether the hero is on screen so the
+    // spring loop can pause on small screens (see tick below). The
+    // observer itself changes nothing visually on desktop.
+    const mobileViewport = window.matchMedia('(max-width: 767px)');
+    let heroInView = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        heroInView = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(heroScrollTrack);
+    }
+
     // 3. Setup mousemove parallax
     let mouseX = 0;
     heroContainer.addEventListener('mousemove', (e) => {
+      // Parallax is mouse-only; skip the work on small screens
+      if (mobileViewport.matches) return;
       const rect = heroContainer.getBoundingClientRect();
       const relativeX = e.clientX - rect.left;
       const normalizedX = (relativeX / rect.width) * 2 - 1; // -1 to 1
@@ -555,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
         virtualScroll = 0;
       }
     }
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial check
 
     // 5. Phase Transitions
@@ -569,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const scatterPositions = HERO_IMAGES.map(() => ({
       x: (Math.random() - 0.5) * 1500,
       y: (Math.random() - 0.5) * 1000,
-      rotation: (Math.random() - 0.5) * 180,
+      rotation: 0, // keep photos straight/upright while flying in (no upside-down cards)
       scale: 0.6,
       opacity: 0
     }));
@@ -591,6 +591,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastTime = 0;
     function tick(timestamp) {
       if (!lastTime) lastTime = timestamp;
+      // Mobile only: pause the spring loop while the hero is off-screen
+      // or the tab is hidden. Desktop always takes the original path.
+      if (mobileViewport.matches && (document.hidden || !heroInView)) {
+        lastTime = 0;
+        requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min((timestamp - lastTime) / 1000, 0.1); // in seconds, capped at 100ms
       lastTime = timestamp;
 
@@ -645,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
           target = scatterPositions[i];
         } else if (introPhase === "line") {
           const lineSpacing = 70;
-          const lineTotalWidth = 20 * lineSpacing;
+          const lineTotalWidth = HERO_COUNT * lineSpacing;
           const lineX = i * lineSpacing - lineTotalWidth / 2;
           target = { x: lineX, y: 0, rotation: 0, scale: 1, opacity: 1 };
         } else {
@@ -655,12 +662,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
           // A. Circle Position
           const circleRadius = Math.min(minDimension * 0.35, 350);
-          const circleAngle = (i / 20) * 360;
+          const circleAngle = (i / HERO_COUNT) * 360;
           const circleRad = (circleAngle * Math.PI) / 180;
           const circlePos = {
             x: Math.cos(circleRad) * circleRadius,
             y: Math.sin(circleRad) * circleRadius,
-            rotation: circleAngle + 90
+            rotation: 0 // stay upright around the circle (no upside-down cards at the bottom)
           };
 
           // B. Bottom Arc Position
@@ -670,7 +677,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const arcCenterY = arcApexY + arcRadius;
           const spreadAngle = isMobile ? 100 : 130;
           const startAngle = -90 - (spreadAngle / 2);
-          const step = spreadAngle / 19;
+          const step = spreadAngle / (HERO_COUNT - 1);
 
           const scrollProgress = Math.min(Math.max(rotateValue / 360, 0), 1);
           const maxRotation = spreadAngle * 0.8;
@@ -682,7 +689,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const arcPos = {
             x: Math.cos(arcRad) * arcRadius + parallaxValue,
             y: Math.sin(arcRad) * arcRadius + arcCenterY,
-            rotation: currentArcAngle + 90,
+            // Gentle fan tilt only (max ~18deg) so photos stay straight, never sideways/upside-down
+            rotation: ((i / (HERO_COUNT - 1)) - 0.5) * spreadAngle * 0.3,
             scale: isMobile ? 1.4 : 1.8
           };
 
@@ -724,7 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 8. Interactive Holographic Award Badge ---
+  // --- 7. Interactive Holographic Award Badge ---
   const awardBadge = document.getElementById('heroAwardBadge');
   const badgeCard = document.getElementById('badgeCard');
 
